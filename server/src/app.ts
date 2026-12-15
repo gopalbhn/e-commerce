@@ -23,7 +23,6 @@ import checkoutRouter from "./routes/checkoutRouter.js";
 const app = express();
 
 app.use(cookieParser());
-app.use(appLimiter)
 
 app.use(cors(
   {
@@ -31,6 +30,7 @@ app.use(cors(
     credentials: true
   }
 ));
+app.use(appLimiter)
 app.use(express.json());
 
 app.use('/api/user', userRouter);
@@ -64,5 +64,5 @@ app.get('/health-check', (req, res) => {
   }
 
 })
-console.log(JSON.stringify(process.env.ESEWA_SECRET_KEY), process.env.ESEWA_SECRET_KEY?.length);
+
 export default app;
